@@ -59,7 +59,7 @@ cargo --version
 ### 1. Clone the repository
 
 ```bash
-git clone <YOUR_REPOSITORY_URL>
+git clone https://github.com/sahil-kumar-ai/Simple-Rust-Game/tree/main/tempreature_converter
 ```
 
 ### 2. Navigate to the project
