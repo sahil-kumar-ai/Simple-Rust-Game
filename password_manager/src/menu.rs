@@ -1,6 +1,6 @@
+use crate::credentials::Credential_Type;
 use console::style;
 use dialoguer::{Input, Select, theme::ColorfulTheme};
-use crate::credentials::Credential_Type;
 
 pub enum MenuOption {
     AddCredential,
@@ -24,10 +24,22 @@ pub fn show_menu() -> MenuOption {
     ];
 
     println!();
-    println!("{}", style("╔══════════════════════════════════════════╗").cyan());
-    println!("{}", style("║                 VAULTX                   ║").cyan());
-    println!("{}", style("║          PERSONAL PASSWORD VAULT         ║").cyan());
-    println!("{}", style("╚══════════════════════════════════════════╝").cyan());
+    println!(
+        "{}",
+        style("╔══════════════════════════════════════════╗").cyan()
+    );
+    println!(
+        "{}",
+        style("║                 VAULTX                   ║").cyan()
+    );
+    println!(
+        "{}",
+        style("║          PERSONAL PASSWORD VAULT         ║").cyan()
+    );
+    println!(
+        "{}",
+        style("╚══════════════════════════════════════════╝").cyan()
+    );
 
     let selection = Select::with_theme(&ColorfulTheme::default())
         .with_prompt("Select an operation")
@@ -48,7 +60,6 @@ pub fn show_menu() -> MenuOption {
     }
 }
 
-
 pub fn show_credential_type() -> Credential_Type {
     let options = vec![
         "[+] Instagram",
@@ -56,7 +67,7 @@ pub fn show_credential_type() -> Credential_Type {
         "[?] Bank_Account",
         "[~] UPI_PIN",
         "[-] Other",
-        "[.] Exit"
+        "[.] Exit",
     ];
 
     let selection = Select::with_theme(&ColorfulTheme::default())
@@ -78,7 +89,7 @@ pub fn show_credential_type() -> Credential_Type {
                 .unwrap();
 
             Credential_Type::Other(custom_type)
-        },
+        }
         5 => Credential_Type::exit,
         _ => unreachable!(),
     }

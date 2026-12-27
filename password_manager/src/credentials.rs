@@ -1,5 +1,5 @@
-use std::io;
-use crate::matching_type::make_credential_type_string;
+use crate::{credentials, matching_type::make_credential_type_string};
+use std::{collections::HashMap, io};
 
 #[derive(Debug)]
 pub enum Credential_Type {
@@ -8,20 +8,27 @@ pub enum Credential_Type {
     Bank_Account,
     UPI_PIN,
     Other(String),
-    exit
+    exit,
 }
 
 #[derive(Debug)]
 pub struct Credential {
-    pub password : String,
-    pub credential_type : Credential_Type
+    pub password: String,
+    pub credential_type: Credential_Type,
 }
 
 impl Credential {
-    pub fn adding_credentials(credential_type: Credential_Type, credential : &mut Vec<Credential>) {
+    pub fn adding_credentials(
+        credential_type: Credential_Type,
+        credential: &mut Vec<Credential>,
+        credential_map: &mut HashMap<String, String>,
+    ) {
         let password: String = taking_input(&credential_type);
+        let cred_type: String = make_credential_type_string(&credential_type);
 
-        let expense: Credential = Credential{
+        credential_map.insert(cred_type, password.clone());
+
+        let expense: Credential = Credential {
             password,
             credential_type,
         };
@@ -31,6 +38,20 @@ impl Credential {
 
     pub fn view_all_credentials(credential: &Vec<Credential>) {
         println!("Here are your all credentials -> {:#?}", credential);
+    }
+
+    pub fn search_credentials(cred_type: Credential_Type,credential_map: &HashMap<String, String>) {
+        let key: String = make_credential_type_string(&cred_type);
+
+        let fetched_credential = match credential_map.get(&key) {
+            Some(credential) => credential,
+            None => {
+                println!("Credential not found!");
+                return;
+            }
+        };
+
+        println!("The Password for {} is {}", key, fetched_credential);
     }
 }
 

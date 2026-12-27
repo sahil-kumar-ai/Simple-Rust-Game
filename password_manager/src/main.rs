@@ -1,12 +1,14 @@
 mod credentials;
-mod menu;
 mod matching_type;
+mod menu;
 
 use credentials::{Credential, Credential_Type};
-use menu::{MenuOption, show_menu, show_credential_type};
+use menu::{MenuOption, show_credential_type, show_menu};
+use std::collections::HashMap;
 
 fn main() {
     let mut credential: Vec<Credential> = Vec::new();
+    let mut credentials_map: HashMap<String, String> = HashMap::new();
 
     loop {
         let choice = show_menu();
@@ -14,16 +16,32 @@ fn main() {
         match choice {
             MenuOption::AddCredential => {
                 let selected_credentials_type: Credential_Type = show_credential_type();
+
                 match &selected_credentials_type {
                     Credential_Type::exit => continue,
-                    default => {}
+                    _default => {}
                 }
-                Credential::adding_credentials(selected_credentials_type, &mut credential);
+
+                Credential::adding_credentials(
+                    selected_credentials_type,
+                    &mut credential,
+                    &mut credentials_map,
+                );
 
                 println!("Added expense {:#?}", credential[credential.len() - 1]);
-            },
+            }
             MenuOption::ViewCredentials => Credential::view_all_credentials(&credential),
-            MenuOption::SearchCredential => println!("Searching PAssword"),
+            MenuOption::SearchCredential => {
+                println!("Select a Credential Type to get password ->");
+                let selected_credentials_type: Credential_Type = show_credential_type();
+
+                match &selected_credentials_type {
+                    Credential_Type::exit => continue,
+                    _default => {}
+                }
+
+                Credential::search_credentials(selected_credentials_type ,&credentials_map);
+            },
             MenuOption::UpdateCredential => println!("Updating PAssword"),
             MenuOption::DeleteCredential => println!("DEleting"),
             MenuOption::GeneratePassword => println!("Generting password"),

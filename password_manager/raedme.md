@@ -1,32 +1,32 @@
-
 # VaultX 🔐
 
-**VaultX** is a command-line credential manager built with Rust. It is designed to help users manage different types of credentials through an interactive terminal interface.
+A terminal-based credential manager built with **Rust**. VaultX allows users to add, organize, view, and search credentials through an interactive command-line interface.
 
-The project is also a hands-on way to learn Rust fundamentals, including structs, enums, vectors, modules, ownership, borrowing, and pattern matching.
+This project is being developed as a hands-on Rust learning project, focusing on fundamental concepts such as structs, enums, vectors, HashMaps, ownership, borrowing, and modules.
 
 ## Features
 
-- **Add Credentials** – Add credentials by selecting their type.
-- **Custom Credential Types** – Support for custom credential categories.
-- **View Credentials** – Display saved credentials.
-- **Interactive CLI** – Navigate through options using a terminal menu.
-- **Modular Structure** – Organized code using separate Rust modules.
-
-### Planned Features
-
-- Search credentials.
-- Update existing credentials.
-- Delete credentials.
-- Generate secure passwords.
-- Persistent storage.
-- Encrypted credential storage.
+- **Add Credentials** – Store passwords under different credential categories.
+- **Credential Categories** – Choose from predefined categories:
+  - Instagram
+  - Google
+  - Bank Account
+  - UPI PIN
+  - Other (custom category)
+- **View Credentials** – Display all stored credentials.
+- **Search Credentials** – Retrieve a password by selecting its credential category.
+- **Interactive Menu** – Navigate through the application using a terminal-based menu.
+- **In-Memory Storage** – Uses Rust's `Vec` and `HashMap` to manage credentials during runtime.
 
 ## Tech Stack
 
-- **Language:** Rust
-- **CLI Interface:** Dialoguer
-- **Terminal Styling:** Console
+| Technology | Purpose |
+|---|---|
+| Rust | Core programming language |
+| Dialoguer | Interactive terminal menus |
+| Console | Terminal styling |
+| HashMap | Credential lookup |
+| Vec | Credential collection |
 
 ## Project Structure
 
@@ -38,44 +38,70 @@ VaultX/
 │   ├── menu.rs
 │   └── matching_type.rs
 ├── Cargo.toml
+├── Cargo.lock
 └── README.md
 ```
 
 ## Getting Started
 
-### 1. Clone the repository
+### Prerequisites
+
+- Rust installed
+- Cargo package manager
+
+### Installation
+
+Clone the repository:
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/sahil-kumar-ai/Simple-Rust-Game/tree/main/password_manager
 cd VaultX
 ```
 
-### 2. Run the project
+Run the application:
 
 ```bash
 cargo run
 ```
 
-## Learning Goals
+## How It Works
 
-This project focuses on practicing:
+1. Launch VaultX.
+2. Select an operation from the interactive menu.
+3. Choose a credential category.
+4. Enter the password when adding a credential.
+5. Search for stored passwords by selecting their category.
+
+Credentials are currently stored in memory using a `Vec<Credential>` and a `HashMap<String, String>`. They are lost when the application exits.
+
+## Rust Concepts Practiced
 
 - Structs and Enums
-- Vectors and Collections
+- Vectors (`Vec<T>`)
+- HashMaps (`HashMap<K, V>`)
 - Ownership and Borrowing
-- Pattern Matching
+- Pattern Matching (`match`)
 - Modules and Code Organization
+- Functions and Methods
+- Option and `match` for handling missing values
 - User Input Handling
-- Error Handling
+
+## Planned Features
+
+- Update existing credentials.
+- Delete credentials.
+- Password generator.
+- Persistent storage using a database.
+- Password encryption and secure credential management.
 
 ## Security Notice
 
-VaultX is currently a learning project. Do not use it to store real passwords or sensitive credentials.
+**VaultX is currently a learning project, not a production-ready password manager.**
 
-Future versions will focus on secure encryption and persistent storage.
+Passwords are stored in plaintext and are not encrypted. Do not use real passwords or sensitive credentials with the current version.
 
 ## Project Status
 
 **Work in Progress 🚧**
 
-VaultX is actively being developed as a Rust learning project.
+Built while learning Rust, with more features and security improvements planned.
