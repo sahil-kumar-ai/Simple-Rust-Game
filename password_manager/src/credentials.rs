@@ -57,6 +57,24 @@ impl Credential {
 
         println!("The Password for {} is {}", key, fetched_credential);
     }
+
+    pub fn update_credential(credential_type: Credential_Type, credential_map: &mut HashMap<String, String>) {
+        let string_credential: String = make_credential_type_string(&credential_type);
+
+        match credential_map.get(&string_credential) {
+            Some(_val) => {},
+            None => {
+                println!("Credential Not Found: Please add an credential of this type");
+                return
+            }
+        };
+
+        let new_credential: String = taking_input(&credential_type);
+
+        credential_map.insert(string_credential.clone(), new_credential.clone());
+
+        println!("Updated Credential -> {string_credential} : {new_credential}");
+    }
 }
 
 fn taking_input(credential_type: &Credential_Type) -> String {

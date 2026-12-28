@@ -1,107 +1,126 @@
-# VaultX 🔐
+# 🔐 Rust Password Manager
 
-A terminal-based credential manager built with **Rust**. VaultX allows users to add, organize, view, and search credentials through an interactive command-line interface.
+A simple, interactive command-line password manager built with **Rust**. The project focuses on practicing Rust fundamentals, including structs, enums, modules, vectors, HashMaps, ownership, borrowing, and pattern matching.
 
-This project is being developed as a hands-on Rust learning project, focusing on fundamental concepts such as structs, enums, vectors, HashMaps, ownership, borrowing, and modules.
+## ✨ Features
 
-## Features
+- **Add Credentials** – Store passwords for different account types.
+- **View All Credentials** – Display all stored credentials.
+- **Search Credentials** – Find a password using its credential type.
+- **Update Credentials** – Update an existing password without creating a duplicate.
+- **Custom Credential Types** – Add credentials under custom categories using `Other(String)`.
+- **Interactive CLI** – Navigate through the application using a menu-based interface.
 
-- **Add Credentials** – Store passwords under different credential categories.
-- **Credential Categories** – Choose from predefined categories:
-  - Instagram
-  - Google
-  - Bank Account
-  - UPI PIN
-  - Other (custom category)
-- **View Credentials** – Display all stored credentials.
-- **Search Credentials** – Retrieve a password by selecting its credential category.
-- **Interactive Menu** – Navigate through the application using a terminal-based menu.
-- **In-Memory Storage** – Uses Rust's `Vec` and `HashMap` to manage credentials during runtime.
+## 📂 Supported Credential Types
 
-## Tech Stack
+The application currently supports:
 
-| Technology | Purpose |
-|---|---|
-| Rust | Core programming language |
-| Dialoguer | Interactive terminal menus |
-| Console | Terminal styling |
-| HashMap | Credential lookup |
-| Vec | Credential collection |
+- Instagram
+- Google
+- Bank Account
+- UPI PIN
+- Other (Custom credential type)
 
-## Project Structure
+## 🛠️ Tech Stack
+
+- **Language:** Rust
+- **Standard Library:**
+  - `std::collections::HashMap`
+  - `std::io`
+  - `Vec<T>`
+- **Data Structures:** Structs, Enums, Vectors, HashMaps
+
+## 📁 Project Structure
 
 ```text
-VaultX/
+password-manager/
+│
 ├── src/
 │   ├── main.rs
 │   ├── credentials.rs
 │   ├── menu.rs
 │   └── matching_type.rs
+│
 ├── Cargo.toml
-├── Cargo.lock
 └── README.md
 ```
 
-## Getting Started
+## 🚀 Getting Started
 
-### Prerequisites
-
-- Rust installed
-- Cargo package manager
-
-### Installation
-
-Clone the repository:
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/sahil-kumar-ai/Simple-Rust-Game/tree/main/password_manager
-cd VaultX
+cd password-manager
 ```
 
-Run the application:
+### 2. Run the Project
 
 ```bash
 cargo run
 ```
 
-## How It Works
+## 💻 How It Works
 
-1. Launch VaultX.
-2. Select an operation from the interactive menu.
-3. Choose a credential category.
-4. Enter the password when adding a credential.
-5. Search for stored passwords by selecting their category.
+The application uses a `HashMap<String, String>` to associate credential types with their passwords.
 
-Credentials are currently stored in memory using a `Vec<Credential>` and a `HashMap<String, String>`. They are lost when the application exits.
+For example:
 
-## Rust Concepts Practiced
+```rust
+{
+    "Instagram": "password123",
+    "Google": "mypassword456",
+    "UPI PIN": "123456"
+}
+```
+
+The `Credential` struct represents an individual credential:
+
+```rust
+pub struct Credential {
+    pub password: String,
+    pub credential_type: Credential_Type,
+}
+```
+
+An enum defines the supported credential categories:
+
+```rust
+pub enum Credential_Type {
+    Instagram,
+    Google,
+    Bank_Account,
+    UPI_PIN,
+    Other(String),
+    exit,
+}
+```
+
+## 📚 Concepts Practiced
+
+This project is part of my Rust learning journey and helps reinforce:
 
 - Structs and Enums
+- Modules and Code Organization
+- Ownership and Borrowing
+- References and Mutable References
+- Pattern Matching (`match`)
 - Vectors (`Vec<T>`)
 - HashMaps (`HashMap<K, V>`)
-- Ownership and Borrowing
-- Pattern Matching (`match`)
-- Modules and Code Organization
-- Functions and Methods
-- Option and `match` for handling missing values
-- User Input Handling
+- Working with User Input
+- Functions and Associated Functions
 
-## Planned Features
+## ⚠️ Current Limitations
 
-- Update existing credentials.
-- Delete credentials.
-- Password generator.
-- Persistent storage using a database.
-- Password encryption and secure credential management.
+- Credentials are stored in memory and disappear when the application exits.
+- Passwords are stored as plain text.
+- No encryption or authentication is implemented yet.
+- The application is currently designed for a single user.
 
-## Security Notice
+**Note:** This project is currently a learning implementation, not a production-ready password manager. Avoid entering real passwords or sensitive credentials.
 
-**VaultX is currently a learning project, not a production-ready password manager.**
+---
 
-Passwords are stored in plaintext and are not encrypted. Do not use real passwords or sensitive credentials with the current version.
+**Built with Rust 🦀**
 
-## Project Status
-
-**Work in Progress 🚧**
-
-Built while learning Rust, with more features and security improvements planned.
+*A hands-on project to explore Rust through practical application development.*
