@@ -38,8 +38,8 @@ fn main() {
                     _default => {}
                 }
 
-                Credential::search_credentials(selected_credentials_type ,&credentials_map);
-            },
+                Credential::search_credentials(selected_credentials_type, &credentials_map);
+            }
             MenuOption::UpdateCredential => {
                 let update_credential_type: Credential_Type = show_credential_type();
 
@@ -49,7 +49,7 @@ fn main() {
                 }
 
                 Credential::update_credential(update_credential_type, &mut credentials_map);
-            },
+            }
             MenuOption::DeleteCredential => {
                 let selected_credentials_type: Credential_Type = show_credential_type();
 
@@ -59,8 +59,17 @@ fn main() {
                 }
 
                 Credential::delete_credential(&selected_credentials_type, &mut credentials_map);
+            }
+            MenuOption::GeneratePassword => {
+                let selected_credentials_type: Credential_Type = show_credential_type();
+
+                match &selected_credentials_type {
+                    Credential_Type::exit => continue,
+                    _default => {}
+                }
+
+                Credential::generate_random_password(&mut credentials_map, &selected_credentials_type);
             },
-            MenuOption::GeneratePassword => println!("Generting password"),
             MenuOption::Exit => break,
         }
     }

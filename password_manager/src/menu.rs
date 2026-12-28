@@ -24,13 +24,36 @@ pub fn show_menu() -> MenuOption {
     ];
 
     println!();
-    println!("{}", style("  ╔══════════════════════════════════════════╗").cyan().bold());
-    println!("{}", style("  ║                 VAULTX                   ║").cyan().bold());
-    println!("{}", style("  ║          PERSONAL PASSWORD VAULT         ║").cyan().bold());
-    println!("{}", style("  ╚══════════════════════════════════════════╝").cyan().bold());
+    println!(
+        "{}",
+        style("  ╔══════════════════════════════════════════╗")
+            .cyan()
+            .bold()
+    );
+    println!(
+        "{}",
+        style("  ║                 VAULTX                   ║")
+            .cyan()
+            .bold()
+    );
+    println!(
+        "{}",
+        style("  ║          PERSONAL PASSWORD VAULT         ║")
+            .cyan()
+            .bold()
+    );
+    println!(
+        "{}",
+        style("  ╚══════════════════════════════════════════╝")
+            .cyan()
+            .bold()
+    );
     println!();
     println!("  {}", style("Select an action to continue").white().bold());
-    println!("  {}", style("────────────────────────────────────────────").cyan());
+    println!(
+        "  {}",
+        style("────────────────────────────────────────────").cyan()
+    );
 
     let selection = Select::with_theme(&ColorfulTheme::default())
         .with_prompt("Select an operation")
@@ -64,9 +87,24 @@ pub fn show_credential_type() -> Credential_Type {
     ];
 
     println!();
-    println!("{}", style("  ╔══════════════════════════════════════════╗").cyan().bold());
-    println!("{}", style("  ║           CREDENTIAL SELECTION           ║").cyan().bold());
-    println!("{}", style("  ╚══════════════════════════════════════════╝").cyan().bold());
+    println!(
+        "{}",
+        style("  ╔══════════════════════════════════════════╗")
+            .cyan()
+            .bold()
+    );
+    println!(
+        "{}",
+        style("  ║           CREDENTIAL SELECTION           ║")
+            .cyan()
+            .bold()
+    );
+    println!(
+        "{}",
+        style("  ╚══════════════════════════════════════════╝")
+            .cyan()
+            .bold()
+    );
     println!();
 
     let selection = Select::with_theme(&ColorfulTheme::default())
