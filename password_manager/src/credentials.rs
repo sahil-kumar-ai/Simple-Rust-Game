@@ -165,7 +165,7 @@ impl Credential {
 
         let mut password: String = String::new();
 
-        for _ in 0..=password_size {
+        for _ in 0..password_size {
             let pool_index: usize = rand::random_range(0..chars_pool.len());
             let random_char: char = chars_pool.chars().nth(pool_index).unwrap();
 
