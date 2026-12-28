@@ -36,8 +36,12 @@ impl Credential {
         credential.push(expense);
     }
 
-    pub fn view_all_credentials(credential: &Vec<Credential>) {
-        println!("Here are your all credentials -> {:#?}", credential);
+    pub fn view_all_credentials(credential_map: &HashMap<String, String>) {
+        println!("Here are your all credentials ->");
+
+        for (key, val) in credential_map.iter() {
+            println!("{key} -> {val}");
+        }
     }
 
     pub fn search_credentials(cred_type: Credential_Type,credential_map: &HashMap<String, String>) {

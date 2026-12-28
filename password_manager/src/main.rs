@@ -30,7 +30,7 @@ fn main() {
 
                 println!("Added expense {:#?}", credential[credential.len() - 1]);
             }
-            MenuOption::ViewCredentials => Credential::view_all_credentials(&credential),
+            MenuOption::ViewCredentials => Credential::view_all_credentials(&credentials_map),
             MenuOption::SearchCredential => {
                 println!("Select a Credential Type to get password ->");
                 let selected_credentials_type: Credential_Type = show_credential_type();
