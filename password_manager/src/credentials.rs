@@ -24,17 +24,42 @@ impl Credential {
         credential: &mut Vec<Credential>,
         credential_map: &mut HashMap<String, String>,
     ) {
-        let password: String = taking_input(&credential_type);
         let cred_type: String = make_credential_type_string(&credential_type);
+
+        /*
+        match credential_map.get(&cred_type) {
+            Some(_) => {
+                println!("{}", style(format!("A credential with {cred_type} already exists -> try update credential")).red().bold().underlined());
+                return;
+            },
+            None => {}
+        };
+        */
+
+        if credential_map.contains_key(&cred_type) {
+            println!("{}", style(format!("A credential with {cred_type} already exists -> try update credential")).red().bold().underlined());
+            return;
+        }
+
+        let password: String = loop {
+            let password: String = taking_input(&credential_type);
+
+            if password.len() < 5 {
+                println!("Password must be atleast {}", style("5 Char long").red().bold().underlined());
+            } else {
+                break password
+            }
+        };
 
         credential_map.insert(cred_type, password.clone());
 
-        let expense: Credential = Credential {
+        let cred: Credential = Credential {
             password,
             credential_type,
         };
 
-        credential.push(expense);
+        credential.push(cred);
+        println!("Credential Added {:#?}", credential.last().unwrap());
     }
 
     pub fn view_all_credentials(credential_map: &HashMap<String, String>) {

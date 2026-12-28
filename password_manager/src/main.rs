@@ -27,8 +27,6 @@ fn main() {
                     &mut credential,
                     &mut credentials_map,
                 );
-
-                println!("Added expense {:#?}", credential[credential.len() - 1]);
             }
             MenuOption::ViewCredentials => Credential::view_all_credentials(&credentials_map),
             MenuOption::SearchCredential => {
