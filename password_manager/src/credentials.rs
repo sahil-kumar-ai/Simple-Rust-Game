@@ -1,5 +1,6 @@
-use crate::{credentials, matching_type::make_credential_type_string};
+use crate::{matching_type::make_credential_type_string};
 use std::{collections::HashMap, io};
+use console::style;
 
 #[derive(Debug)]
 pub enum Credential_Type {
@@ -50,7 +51,7 @@ impl Credential {
         let fetched_credential = match credential_map.get(&key) {
             Some(credential) => credential,
             None => {
-                println!("Credential not found!");
+                println!("{}" ,style("Credential not found!").red());
                 return;
             }
         };
@@ -64,7 +65,7 @@ impl Credential {
         match credential_map.get(&string_credential) {
             Some(_val) => {},
             None => {
-                println!("Credential Not Found: Please add an credential of this type");
+                println!("{}" ,style("Credential Not Found: Please add an credential of this type").red());
                 return
             }
         };
@@ -74,6 +75,15 @@ impl Credential {
         credential_map.insert(string_credential.clone(), new_credential.clone());
 
         println!("Updated Credential -> {string_credential} : {new_credential}");
+    }
+
+    pub fn delete_credential(credential_type: &Credential_Type, credential_map: &mut HashMap<String, String>) {
+        let string_credential: String = make_credential_type_string(credential_type);
+
+        match credential_map.remove(&string_credential) {
+            Some(_) => println!("{}", style("Credential deleted successfully!").green()),
+            None => println!("{}", style("Credential deletion unsuccessful!").red()),
+        };
     }
 }
 

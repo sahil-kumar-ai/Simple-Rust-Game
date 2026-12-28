@@ -52,7 +52,16 @@ fn main() {
 
                 Credential::update_credential(update_credential_type, &mut credentials_map);
             },
-            MenuOption::DeleteCredential => println!("DEleting"),
+            MenuOption::DeleteCredential => {
+                let selected_credentials_type: Credential_Type = show_credential_type();
+
+                match &selected_credentials_type {
+                    Credential_Type::exit => continue,
+                    _default => {}
+                }
+
+                Credential::delete_credential(&selected_credentials_type, &mut credentials_map);
+            },
             MenuOption::GeneratePassword => println!("Generting password"),
             MenuOption::Exit => break,
         }
